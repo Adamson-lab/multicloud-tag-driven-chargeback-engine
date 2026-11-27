@@ -1,0 +1,20 @@
+%% Title: 5-Tier Retrospective Tag Inheritance & Orphan Spend Elimination Waterfall
+%% Scope: Guarantees 100% cost attribution even when legacy resources lack inline tags by cascading through 5 deterministic resolution tiers.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+flowchart TB
+    classDef t1 fill:#064e3b,stroke:#10b981,stroke-width:2px,color:#ecfdf5
+    classDef t2 fill:#0c4a6e,stroke:#38bdf8,stroke-width:2px,color:#f0f9ff
+    classDef t3 fill:#312e81,stroke:#818cf8,stroke-width:2px,color:#eef2ff
+    classDef t4 fill:#4c1d95,stroke:#c084fc,stroke-width:2px,color:#faf5ff
+    classDef t5 fill:#7f1d1d,stroke:#f87171,stroke-width:2px,color:#fef2f2
+
+    T1["Tier 1: Native Resource Tags (78.4% Spend)<br/>Direct CostCenter + AppID + Env on EC2/VM/GCE"]:::t1
+    T2["Tier 2: Kubernetes and Serverless Labels (11.2% Spend)<br/>OpenCost Namespace + Pod Label Attribution"]:::t2
+    T3["Tier 3: Account / Subscription / Project Metadata (6.8% Spend)<br/>AWS Org OU / Azure MG / GCP Folder Inheritance"]:::t3
+    T4["Tier 4: Terraform State and CMDB Lineage (3.1% Spend)<br/>Reverse-Lookup via Resource ARN/URI in ServiceNow"]:::t4
+    T5["Tier 5: Executive Suspense Pool Penalty (0.5% Spend)<br/>Auto-Billed to VP Engineering Overhead + 72h SLA Alert"]:::t5
+
+    T1 -->|"If Missing or Invalid"| T2
+    T2 -->|"If Unmapped"| T3
+    T3 -->|"If Shared Account"| T4
+    T4 -->|"If True Orphan"| T5

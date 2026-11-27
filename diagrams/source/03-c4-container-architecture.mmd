@@ -1,0 +1,22 @@
+%% Title: C4 Level 2: Container Architecture — Streaming Ingestion, Attribution & ERP Settlement
+%% Scope: Illustrates internal containerized services, zero-trust mTLS boundaries, and immutable analytical/financial stores.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+flowchart LR
+    classDef ing fill:#0c4a6e,stroke:#38bdf8,stroke-width:2px,color:#f0f9ff
+    classDef eng fill:#312e81,stroke:#818cf8,stroke-width:2px,color:#eef2ff
+    classDef db fill:#064e3b,stroke:#34d399,stroke-width:2px,color:#ecfdf5
+
+    ING["FOCUS Ingestion Workers<br/>(Go Streaming Parsers)"]:::ing
+    OPA["Tag Governance Evaluator<br/>(OPA Rego + Workday Validator)"]:::eng
+    ENR["Graph Tag Enricher<br/>(CMDB + IaC State Resolver)"]:::eng
+    SPL["Shared Platform Splitter<br/>(Telemetry-Weighted Engine)"]:::eng
+    ERP["SAP / Oracle Voucher Builder<br/>(Idempotent Double-Entry)"]:::eng
+    LAKE[("FOCUS Lakehouse<br/>(Iceberg + DuckDB / Athena)")]:::db
+    WORM[("SOX Financial Ledger<br/>(PostgreSQL + S3 Object Lock)")]:::db
+
+    ING -->|"Normalized Parquet"| LAKE
+    LAKE -->|"Unallocated Line Items"| OPA
+    OPA -->|"Missing or Stale Tags"| ENR
+    ENR -->|"Enriched Cost Vectors"| SPL
+    SPL -->|"Direct + Shared Splits"| ERP
+    ERP -->|"Balanced Debit/Credit"| WORM

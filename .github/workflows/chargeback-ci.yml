@@ -1,0 +1,26 @@
+name: Multicloud Chargeback & Financial Reconciliation CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  financial-reconciliation-and-tests:
+    name: FOCUS 1.1 Normalization, Zero-Sum GL & Merkle Proof Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile Python Modules
+        run: make lint
+      - name: Run Unit & Accounting Reconciliation Tests
+        run: make test
+      - name: Execute End-to-End SAP S/4HANA Chargeback Batch & Verify Merkle Root
+        run: make demo && make verify

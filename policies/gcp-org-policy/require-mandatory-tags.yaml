@@ -1,0 +1,4 @@
+name: organizations/123456789/policies/gcp.resourceLocations
+spec:
+  rules:
+    - enforce: true

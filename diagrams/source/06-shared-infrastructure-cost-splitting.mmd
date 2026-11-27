@@ -1,0 +1,20 @@
+%% Title: Telemetry-Weighted Shared Infrastructure Cost Splitting (TGW, NGFW, EKS, Snowflake)
+%% Scope: Replaces arbitrary peanut-butter 50/50 cost splits with usage-proportioned telemetry weights across shared enterprise backbones.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+flowchart LR
+    classDef pool fill:#312e81,stroke:#a855f7,stroke-width:2px,color:#faf5ff
+    classDef tel fill:#0c4a6e,stroke:#38bdf8,stroke-width:2px,color:#f0f9ff
+    classDef bu fill:#064e3b,stroke:#34d399,stroke-width:2px,color:#ecfdf5
+
+    POOL["Shared Backbone Pool: $420,000/mo<br/>(AWS Transit Gateway + Palo Alto NGFW<br/>+ Multi-Tenant EKS + Central Splunk)"]:::pool
+
+    TEL1["VPC Flow Logs and NetFlow Bytes<br/>(Network Transit Weight)"]:::tel
+    TEL2["OpenCost CPU/RAM/GPU Requests<br/>(Compute Container Weight)"]:::tel
+    TEL3["SIEM Ingestion GB per AppID<br/>(Observability Weight)"]:::tel
+
+    BU1["Retail Banking BU (46.2%)<br/>Charged: $194,040"]:::bu
+    BU2["Capital Markets BU (33.8%)<br/>Charged: $141,960"]:::bu
+    BU3["Wealth Management BU (20.0%)<br/>Charged: $84,000"]:::bu
+
+    POOL --> TEL1 & TEL2 & TEL3
+    TEL1 & TEL2 & TEL3 -->|"Weighted Matrix"| BU1 & BU2 & BU3

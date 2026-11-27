@@ -1,0 +1,4 @@
+Control_ID,Framework,Requirement,MTCP_Control,Evidence_Artifact
+SOX-404-FIN-01,Sarbanes-Oxley 404,Completeness and Accuracy of Cloud Expense Allocation,Integer-Cent Zero-Sum SAP S/4HANA Reconciliation,Merkle Financial Ledger
+TBM-FED-02,Federal TBM Taxonomy v4,Mapping Cloud IaaS/PaaS to TBM Cost Pools and IT Towers,FOCUS 1.1 to TBM 4-Layer Cost Cube,TBM Cube Export
+FINOPS-FOCUS-1.1,FinOps Foundation FOCUS,Standardized BilledCost and EffectiveCost Across Clouds,Canonical FOCUS 1.1 Normalizer,Parquet Warehouse

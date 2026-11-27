@@ -1,0 +1,21 @@
+%% Title: Executive Value Stream: Raw Hyperscaler Metering to Audited SAP S/4HANA General Ledger
+%% Scope: Eliminates the 22-day month-end FinOps spreadsheet scramble and recovers 100% of untagged cloud spend via deterministic TBM/FOCUS attribution.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+flowchart LR
+    classDef src fill:#1e3a8a,stroke:#60a5fa,stroke-width:2px,color:#eff6ff
+    classDef core fill:#0f172a,stroke:#38bdf8,stroke-width:2px,color:#f8fafc
+    classDef fin fill:#312e81,stroke:#a855f7,stroke-width:2px,color:#faf5ff
+    classDef erp fill:#064e3b,stroke:#10b981,stroke-width:2px,color:#ecfdf5
+
+    RAW["1. Multi-Cloud Billing Feeds<br/>AWS CUR 2.0 + Azure Exports<br/>+ GCP BigQuery Billing"]:::src
+    NORM["2. FOCUS 1.1 Normalizer<br/>Unified Schema + Currency FX<br/>+ Commitment Amortization"]:::core
+    ENRICH["3. Retrospective Tag Enricher<br/>CMDB + K8s Namespace +<br/>Account Inheritance Graph"]:::core
+    ALLOC["4. Shared-Cost Splitter<br/>Transit Gateway, NGFW, EKS,<br/>Snowflake Telemetry Weights"]:::fin
+    JOURNAL["5. Double-Entry ERP Engine<br/>SAP S/4HANA IDoc + Oracle<br/>GL + Workday Cost Centers"]:::erp
+    PROOF["6. SOX 404 Merkle Proof<br/>WORM Audit Ledger +<br/>CFO Unit Economics Board"]:::erp
+
+    RAW -->|"Hourly Parquet Stream"| NORM
+    NORM -->|"Canonical FOCUS Rows"| ENRICH
+    ENRICH -->|"100% Attributed Spend"| ALLOC
+    ALLOC -->|"Weighted Cost Splits"| JOURNAL
+    JOURNAL -->|"Cryptographic Hash"| PROOF

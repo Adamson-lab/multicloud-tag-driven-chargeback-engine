@@ -1,0 +1,13 @@
+%% Title: RI, Savings Plans & CUD Commitment Discount Amortization & Fair-Share Arbitrage
+%% Scope: Prevents one business unit from hoarding central FinOps commitment discounts while charging internal teams fair blended effective rates.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+flowchart TB
+    classDef pool fill:#1e3a8a,stroke:#60a5fa,stroke-width:2px,color:#eff6ff
+    classDef calc fill:#0f172a,stroke:#f59e0b,stroke-width:2px,color:#fef3c7
+    classDef out fill:#064e3b,stroke:#10b981,stroke-width:2px,color:#ecfdf5
+
+    UPFRONT["Central Treasury Commitment Pool<br/>AWS 3-Yr Compute SP + Azure Reservations + GCP CUDs<br/>(Upfront Fee Amortized Hourly)"]:::pool
+    MATCH["Commitment Matching Engine<br/>1. Direct BU-Purchased RI -> 100% to Buying BU<br/>2. Central Treasury Pool -> Pro-Rata Eligible Compute"]:::calc
+    EFF["EffectiveCost Ledger Output<br/>Eliminates Day-1 Upfront Invoice Spikes<br/>Smooths Monthly P and L Variance"]:::out
+
+    UPFRONT --> MATCH --> EFF

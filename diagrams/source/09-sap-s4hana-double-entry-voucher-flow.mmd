@@ -1,0 +1,16 @@
+%% Title: Automated Double-Entry ERP Journal Voucher Generation (SAP S/4HANA FI-CO & Oracle GL)
+%% Scope: Transforms validated cloud chargeback allocations into balanced Debit/Credit accounting entries with zero manual CSV uploads.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+flowchart LR
+    classDef src fill:#1e293b,stroke:#38bdf8,stroke-width:2px,color:#f8fafc
+    classDef val fill:#312e81,stroke:#a855f7,stroke-width:2px,color:#faf5ff
+    classDef gl fill:#064e3b,stroke:#10b981,stroke-width:2px,color:#ecfdf5
+
+    ALLOC["Validated Chargeback Batch<br/>Period: 2026-11 | Total: $1,842,500.00"]:::src
+    CHK{"Zero-Sum Accounting Gate:<br/>Sum(Debits) == Sum(Credits)?"}:::val
+
+    DR["DEBIT: BU Expense GL 641020<br/>CC-1042 Retail Banking: $851,235.00<br/>CC-2088 Capital Markets: $622,765.00<br/>CC-3015 Wealth Mgmt: $368,500.00"]:::gl
+    CR["CREDIT: Central Cloud Clearing GL 219050<br/>Central IT Treasury: $1,842,500.00"]:::gl
+
+    ALLOC --> CHK
+    CHK -->|"Balanced (Delta = $0.00)"| DR & CR

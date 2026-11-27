@@ -1,0 +1,16 @@
+%% Title: Real-Time Workday & ServiceNow CMDB Cost-Center Lifecycle Synchronization
+%% Scope: Prevents orphaned billing caused by corporate reorganizations, M&A carve-outs, or departed cost-center owners.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+sequenceDiagram
+    autonumber
+    participant WD as Workday HR / Finance
+    participant SN as ServiceNow CMDB
+    participant MTCP as MTCP Tag Registry
+    participant OPA as OPA Policy Engine
+    participant Owner as VP / Cost Center Steward
+
+    WD->>SN: Emit CostCenter Reorg Event (CC-409 Retired -> CC-512 Active)
+    SN->>MTCP: Stream updated CostCenter hierarchy via Webhook/Kafka
+    MTCP->>OPA: Update valid CostCenter allowlist in real time
+    MTCP->>MTCP: Flag 42 existing cloud resources still tagged CC-409
+    MTCP->>Owner: Trigger 14-day automated re-tagging workflow + remap rule

@@ -1,0 +1,17 @@
+%% Title: Federal & Fortune 100 TBM (Technology Business Management) 4-Layer Cost Cube
+%% Scope: Translates technical cloud SKUs (EC2, AKS, BigQuery) into CIO/CFO TBM Cost Pools, IT Towers, and Business Capabilities.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+flowchart TB
+    classDef l1 fill:#1e293b,stroke:#38bdf8,stroke-width:2px,color:#f8fafc
+    classDef l2 fill:#1e3a8a,stroke:#60a5fa,stroke-width:2px,color:#eff6ff
+    classDef l3 fill:#312e81,stroke:#a855f7,stroke-width:2px,color:#faf5ff
+    classDef l4 fill:#064e3b,stroke:#10b981,stroke-width:2px,color:#ecfdf5
+
+    L1["Layer 1: General Ledger Cost Pools<br/>Cloud IaaS/PaaS | SaaS | External Labor | Software Licenses"]:::l1
+    L2["Layer 2: TBM IT Towers and Sub-Towers<br/>Compute | Storage | Network | Security | Data and AI Platforms"]:::l2
+    L3["Layer 3: Enterprise Applications and Shared Services<br/>Core Banking Ledger | Real-Time Payments | Risk Engine"]:::l3
+    L4["Layer 4: Business Units and Customer Outcomes<br/>Cost per Wire Transfer ($0.0042) | Cost per Active Customer ($1.18)"]:::l4
+
+    L1 -->|"Tag Mapping"| L2
+    L2 -->|"OpenCost and Telemetry"| L3
+    L3 -->|"BU Ownership"| L4

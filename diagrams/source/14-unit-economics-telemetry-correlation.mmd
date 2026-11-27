@@ -1,0 +1,16 @@
+%% Title: Business Unit Economics Engine: Correlating Cloud Spend with Revenue & Transaction KPIs
+%% Scope: Joins FOCUS EffectiveCost with OpenTelemetry business transaction counters to prove whether cloud spend growth is healthy margin expansion or architectural waste.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+flowchart LR
+    classDef fin fill:#312e81,stroke:#a855f7,stroke-width:2px,color:#faf5ff
+    classDef biz fill:#0c4a6e,stroke:#38bdf8,stroke-width:2px,color:#f0f9ff
+    classDef kpi fill:#064e3b,stroke:#10b981,stroke-width:2px,color:#ecfdf5
+
+    COST["Hourly EffectiveCost per AppID<br/>($4,210 / hr)"]:::fin
+    OTEL["Business Telemetry Bus<br/>(1,000,000 Settled Trades / hr)"]:::biz
+    UNIT["Unit Cost Calculator<br/>$0.00421 per Trade (-14% QoQ)"]:::kpi
+    BOARD["Board FinOps Efficiency Score<br/>Green: Revenue Growth > Cloud Spend Growth"]:::kpi
+
+    COST --> UNIT
+    OTEL --> UNIT
+    UNIT --> BOARD

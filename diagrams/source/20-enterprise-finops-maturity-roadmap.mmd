@@ -1,0 +1,17 @@
+%% Title: 4-Quarter Fortune 500 Tag-Driven Chargeback & FinOps Transformation Roadmap
+%% Scope: Phased rollout from preventive tag guardrails and FOCUS normalization to full automated SAP S/4HANA general ledger settlement.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+gantt
+    title Fortune 500 Tag-Driven Chargeback Rollout (Q1 - Q4)
+    dateFormat  YYYY-MM-DD
+    section Phase 1: Preventive Tag Guardrails
+    Deploy Canonical OPA + SCP + Azure/GCP Policies :done, p1, 2026-01-01, 45d
+    Integrate Live Workday CostCenter Sync          :done, p2, 2026-02-01, 45d
+    section Phase 2: FOCUS 1.1 and Showback
+    Ingest AWS CUR, Azure and GCP into FOCUS Lake   :active, p3, 2026-03-15, 60d
+    Launch 5-Tier Tag Waterfall and BU Showback     :p4, 2026-04-15, 45d
+    section Phase 3: Shared Pools and Kubernetes
+    Deploy OpenCost and Network Flow Splitters      :p5, 2026-06-01, 60d
+    Enable RI/SP/CUD Amortization Engine            :p6, 2026-07-15, 60d
+    section Phase 4: Automated ERP Chargeback
+    Go-Live SAP S/4HANA Double-Entry GL Settlement  :p7, 2026-09-15, 75d

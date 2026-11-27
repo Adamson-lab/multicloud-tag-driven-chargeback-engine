@@ -1,0 +1,14 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DenyComputeAndDatabaseWithoutCostCenterTag",
+      "Effect": "Deny",
+      "Action": ["ec2:RunInstances", "rds:CreateDBInstance", "eks:CreateCluster"],
+      "Resource": "*",
+      "Condition": {
+        "Null": { "aws:RequestTag/CostCenter": "true" }
+      }
+    }
+  ]
+}

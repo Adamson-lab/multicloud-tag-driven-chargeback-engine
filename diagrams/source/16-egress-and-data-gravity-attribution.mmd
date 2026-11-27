@@ -1,0 +1,13 @@
+%% Title: Cross-Cloud Network Egress, NAT Gateway & PrivateLink Cost Attribution
+%% Scope: Traces opaque cross-AZ, cross-region, and internet egress charges back to the exact initiating workload using VPC/NSG/VPC Flow Logs.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+flowchart LR
+    classDef net fill:#1e293b,stroke:#38bdf8,stroke-width:2px,color:#f8fafc
+    classDef flow fill:#312e81,stroke:#818cf8,stroke-width:2px,color:#eef2ff
+    classDef bill fill:#064e3b,stroke:#10b981,stroke-width:2px,color:#ecfdf5
+
+    NAT["Shared NAT Gateways, Direct Connect,<br/>ExpressRoute and Cloud Interconnect"]:::net
+    LOGS["Flow Log Tuple Aggregator<br/>(SrcIP -> DstIP -> Bytes -> ENI/Subnet Tag)"]:::flow
+    ATTR["Egress Attribution Matrix<br/>99.4% of Data Transfer Bytes Mapped<br/>Directly to Source AppID"]:::bill
+
+    NAT --> LOGS --> ATTR

@@ -1,0 +1,26 @@
+%% Title: C4 Level 1: System Context — Enterprise Tag-Driven Chargeback Control Plane (MTCP)
+%% Scope: Maps C-suite executives, business unit controllers, cloud providers, CMDBs, and ERP financial ledgers interacting with MTCP.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+flowchart TB
+    classDef actor fill:#1e3a8a,stroke:#60a5fa,stroke-width:2px,color:#eff6ff
+    classDef sys fill:#0f172a,stroke:#a855f7,stroke-width:3px,color:#faf5ff
+    classDef ext fill:#1f2937,stroke:#9ca3af,stroke-width:1.5px,color:#f3f4f6
+
+    CFO["CFO and Corporate Controllers<br/>(Approve GL Postings and Budgets)"]:::actor
+    BU["Business Unit VPs and Product Owners<br/>(Review Showback and Unit Cost)"]:::actor
+    AUD["SOX 404 and Federal TBM Auditors<br/>(Verify Cost Traceability)"]:::actor
+
+    MTCP["Multicloud Tag-Driven Chargeback<br/>Control Plane (MTCP)<br/>[Go + Python + OPA + FOCUS 1.1]"]:::sys
+
+    CLOUDS["AWS CUR / Azure Cost Mgmt /<br/>GCP Cloud Billing"]:::ext
+    CMDB["ServiceNow CMDB and<br/>Workday Org Hierarchy"]:::ext
+    K8S["OpenCost and Kubecost<br/>Cluster Telemetry"]:::ext
+    SAP["SAP S/4HANA FI-CO and<br/>Oracle Fusion ERP"]:::ext
+
+    CLOUDS -->|"1. Raw Hourly Usage and Amortized Cost"| MTCP
+    CMDB -->|"2. Active CostCenter and Owner Graph"| MTCP
+    K8S -->|"3. Pod and Namespace CPU/RAM Weights"| MTCP
+    MTCP -->|"4. Automated Double-Entry GL Vouchers"| SAP
+    CFO -->|"5. Lock Period and Audit Variance"| MTCP
+    BU -->|"6. Query Real-Time P and L Showback"| MTCP
+    AUD -->|"7. Inspect Merkle Cost Lineage"| MTCP

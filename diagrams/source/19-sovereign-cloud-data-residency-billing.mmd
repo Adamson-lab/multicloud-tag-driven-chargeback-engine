@@ -1,0 +1,20 @@
+%% Title: Sovereign & FedRAMP Billing Isolation (EU Sovereign Cloud & US GovCloud)
+%% Scope: Processes classified and EU-sovereign billing metadata inside regional enclaves while exporting anonymized financial aggregates to global ERP.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+flowchart TB
+    classDef us fill:#1e3a8a,stroke:#60a5fa,stroke-width:2px,color:#eff6ff
+    classDef eu fill:#064e3b,stroke:#34d399,stroke-width:2px,color:#ecfdf5
+    classDef hq fill:#312e81,stroke:#a855f7,stroke-width:2px,color:#faf5ff
+
+    subgraph GOV["US FEDRAMP / GOVCLOUD ENCLAVE"]
+        G_BILL["GovCloud CUR and Tag Processor<br/>(FIPS 140-3 Boundary)"]:::us
+    end
+
+    subgraph EU["EU SOVEREIGN / DORA ENCLAVE"]
+        E_BILL["Frankfurt / Amsterdam Billing Engine<br/>(Zero PII Cross-Border Transfer)"]:::eu
+    end
+
+    HQ_ERP["Global Corporate Treasury ERP<br/>Receives Aggregated CostCenter Totals Only"]:::hq
+
+    G_BILL -->|"Sanitized GL Summary"| HQ_ERP
+    E_BILL -->|"Sanitized GL Summary"| HQ_ERP

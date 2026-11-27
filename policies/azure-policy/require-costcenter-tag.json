@@ -1,0 +1,11 @@
+{
+  "properties": {
+    "displayName": "MTCP-AZ-TAG-01: Require Valid Workday CostCenter Tag",
+    "policyType": "Custom",
+    "mode": "Indexed",
+    "policyRule": {
+      "if": { "field": "tags['CostCenter']", "exists": "false" },
+      "then": { "effect": "deny" }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+%% Title: Real-Time Cloud Spend Anomaly Detection & Autonomous Circuit Breaker
+%% Scope: Detects runaway GPU clusters, infinite serverless loops, or NAT egress spikes within 60 minutes and throttles non-prod budgets automatically.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+flowchart LR
+    classDef stream fill:#0c4a6e,stroke:#38bdf8,stroke-width:2px,color:#f0f9ff
+    classDef ml fill:#312e81,stroke:#a855f7,stroke-width:2px,color:#faf5ff
+    classDef act fill:#7f1d1d,stroke:#f87171,stroke-width:2px,color:#fef2f2
+
+    HOURLY["Hourly FOCUS Spend Stream<br/>(Per CostCenter and Service)"]:::stream
+    ZSCORE["EWMA and Z-Score Detector<br/>Spike Detected: +340% ($18k/hr)<br/>on CC-7710 AI-Sandbox"]:::ml
+    DEC{"Environment Classification"}:::ml
+    KILL["Non-Prod Circuit Breaker:<br/>Apply AWS Budget Quarantine SCP /<br/>Scale GPU NodePool to Zero"]:::act
+    PAGE["Prod Tier-0 Escalation:<br/>Page VP FinOps + CISO +<br/>Hold Automated GL Dispute Flag"]:::act
+
+    HOURLY --> ZSCORE --> DEC
+    DEC -->|"Dev / Sandbox"| KILL
+    DEC -->|"Regulated Prod"| PAGE

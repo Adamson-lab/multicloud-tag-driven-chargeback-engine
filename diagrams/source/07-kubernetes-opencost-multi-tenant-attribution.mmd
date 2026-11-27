@@ -1,0 +1,16 @@
+%% Title: Multi-Tenant Kubernetes (EKS / AKS / GKE) Namespace-to-General-Ledger Attribution
+%% Scope: Captures pod-level CPU, memory, GPU, and persistent volume requests plus idle cluster slack distribution back to owning Cost Centers.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+sequenceDiagram
+    autonumber
+    participant Cluster as EKS / AKS / GKE Fleet
+    participant OpenCost as OpenCost Telemetry Exporter
+    participant MTCP as MTCP Chargeback Engine
+    participant CloudBill as Cloud CUR / Billing API
+    participant SAP as SAP Cost Center Ledger
+
+    Cluster->>OpenCost: Emit Pod CPU, RAM, GPU, PV metrics (1m granularity)
+    CloudBill->>MTCP: Deliver actual EC2/VM node and spot invoice cost
+    OpenCost->>MTCP: Export namespace-to-cost_center allocation ratios
+    MTCP->>MTCP: Reconcile node invoice vs pod requests + distribute idle slack
+    MTCP->>SAP: Post exact namespace chargeback line items to BU Cost Centers

@@ -1,0 +1,15 @@
+%% Title: SOX Section 404 Tamper-Evident Merkle Financial Lineage Ledger
+%% Scope: Proves mathematically to external Big-4 financial auditors that every dollar billed by hyperscalers reconciles to the penny in the General Ledger.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+flowchart LR
+    classDef raw fill:#1e293b,stroke:#38bdf8,stroke-width:2px,color:#f8fafc
+    classDef hash fill:#312e81,stroke:#a855f7,stroke-width:2px,color:#faf5ff
+    classDef worm fill:#064e3b,stroke:#10b981,stroke-width:2px,color:#ecfdf5
+
+    H1["Hash 1: Raw Cloud Invoice Totals<br/>($1,842,500.00)"]:::raw
+    H2["Hash 2: Tag Enrichment and Split Rules<br/>(Deterministic Weights)"]:::raw
+    H3["Hash 3: SAP S/4HANA GL Voucher IDs<br/>(Zero-Sum Balanced)"]:::raw
+
+    ROOT["Monthly Financial Merkle Root<br/>Anchored to AWS S3 Object Lock +<br/>Azure Immutable Blob + GCP Bucket Lock"]:::worm
+
+    H1 & H2 & H3 --> hash_node["SHA-256 Merkle Tree"]:::hash --> ROOT

@@ -1,0 +1,13 @@
+finops_chargeback_capabilities:
+  - capability: Raw Granular Billing Feed
+    aws: AWS Cost and Usage Report (CUR 2.0 Parquet)
+    azure: Azure Cost Management FOCUS Export
+    gcp: Cloud Billing Detailed BigQuery Export
+  - capability: Preventive Tag Enforcement
+    aws: AWS Organizations Service Control Policies (SCP)
+    azure: Azure Policy Deny Tag Initiatives
+    gcp: GCP Resource Manager Tag Bindings & Org Policy
+  - capability: Container Cost Allocation
+    aws: OpenCost / AWS Split Cost Allocation Data (SCAD)
+    azure: OpenCost / AKS Cost Analysis
+    gcp: OpenCost / GKE Cost Allocation

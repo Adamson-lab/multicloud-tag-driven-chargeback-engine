@@ -1,0 +1,15 @@
+%% Title: Self-Service Business Unit Chargeback Dispute & Automated Credit-Memo Workflow
+%% Scope: Gives Business Unit CFOs a 5-day review SLA to challenge misattributed shared costs with automated retroactive GL reversal vouchers.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+sequenceDiagram
+    autonumber
+    participant BU as BU Finance Controller
+    participant Portal as MTCP Chargeback Console
+    participant FinOps as Cloud FinOps Lead
+    participant ERP as SAP S/4HANA Ledger
+
+    Portal->>BU: Publish Preliminary Monthly Showback (T+2 Business Days)
+    BU->>Portal: Raise Dispute on Shared NGFW Line Item ($14,200)
+    Portal->>FinOps: Route Telemetry Evidence and Tag Lineage Diff
+    FinOps->>Portal: Approve Reallocation from CC-1042 to CC-2088
+    Portal->>ERP: Emit Automated Credit Memo + Re-Debit Journal Voucher

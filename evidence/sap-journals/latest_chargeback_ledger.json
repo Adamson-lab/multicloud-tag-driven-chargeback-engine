@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.1.0-FOCUS-SOX404-WORM",
+  "sealed_at_utc": "2026-11-27T15:24:50.895511+00:00",
+  "merkle_root_sha256": "047a002b01142d96cf9fc9bd6fc7ed4b12bdd4c67cfaac1151a2a54455588805",
+  "worm_storage_anchors": [
+    "s3://adamson-lab-finops-worm/merkle/047a002b01142d96.json",
+    "https://adamsonlabfinopsworm.blob.core.windows.net/merkle/047a002b01142d96.json",
+    "gs://adamson-lab-finops-worm-gcp/merkle/047a002b01142d96.json"
+  ],
+  "chargeback_batch": {
+    "billing_period": "2026-11",
+    "target_clouds": [
+      "aws",
+      "azure",
+      "gcp"
+    ],
+    "focus_records_processed": 6,
+    "attributed_line_items": [
+      {
+        "ProviderName": "AWS",
+        "ResourceId": "arn:aws:rds:us-east-1:111122223333:db:retail-ledger-prod",
+        "ServiceName": "Amazon Aurora",
+        "CostCenter": "CC-1042",
+        "AttributionTier": "TIER_1_NATIVE_RESOURCE_TAG",
+        "AllocatedCents": 41250000
+      },
+      {
+        "ProviderName": "AZURE",
+        "ResourceId": "/subscriptions/sub-202/resourceGroups/rg-trading/providers/Microsoft.Compute/virtualMachines/vm-risk-01",
+        "ServiceName": "Azure Virtual Machines",
+        "CostCenter": "CC-2088",
+        "AttributionTier": "TIER_1_NATIVE_RESOURCE_TAG",
+        "AllocatedCents": 38945075
+      },
+      {
+        "ProviderName": "GCP",
+        "ResourceId": "projects/prj-wealth-304/locations/us-east4/clusters/gke-portfolio-01",
+        "ServiceName": "Google Kubernetes Engine",
+        "CostCenter": "CC-3015",
+        "AttributionTier": "TIER_2_KUBERNETES_OPENCOST_LABEL",
+        "AllocatedCents": 24830025
+      },
+      {
+        "ProviderName": "AWS",
+        "ResourceId": "arn:aws:ec2:us-east-1:999988887777:transit-gateway/tgw-09a8b7c6",
+        "ServiceName": "AWS Transit Gateway & NGFW Backbone",
+        "CostCenter": "CC-1042",
+        "AttributionTier": "SHARED_TELEMETRY_SPLIT",
+        "AllocatedCents": 19404000
+      },
+      {
+        "ProviderName": "AWS",
+        "ResourceId": "arn:aws:ec2:us-east-1:999988887777:transit-gateway/tgw-09a8b7c6",
+        "ServiceName": "AWS Transit Gateway & NGFW Backbone",
+        "CostCenter": "CC-2088",
+        "AttributionTier": "SHARED_TELEMETRY_SPLIT",
+        "AllocatedCents": 14196000
+      },
+      {
+        "ProviderName": "AWS",
+        "ResourceId": "arn:aws:ec2:us-east-1:999988887777:transit-gateway/tgw-09a8b7c6",
+        "ServiceName": "AWS Transit Gateway & NGFW Backbone",
+        "CostCenter": "CC-3015",
+        "AttributionTier": "SHARED_TELEMETRY_SPLIT",
+        "AllocatedCents": 8400000
+      },
+      {
+        "ProviderName": "AWS",
+        "ResourceId": "arn:aws:rds:us-east-1:111122223333:db:legacy-core-01",
+        "ServiceName": "Amazon RDS Oracle",
+        "CostCenter": "CC-1042",
+        "AttributionTier": "TIER_4_CMDB_TERRAFORM_LINEAGE",
+        "AllocatedCents": 18524900
+      },
+      {
+        "ProviderName": "AZURE",
+        "ResourceId": "/subscriptions/sub-999/resourceGroups/rg-rogue/providers/Microsoft.Compute/virtualMachines/gpu-orphan-01",
+        "ServiceName": "Azure NDv5 H100 GPU",
+        "CostCenter": "CC-9999",
+        "AttributionTier": "TIER_5_EXECUTIVE_SUSPENSE_PENALTY",
+        "AllocatedCents": 1245000
+      }
+    ],
+    "journal_entries": [
+      {
+        "voucher_line": 1,
+        "erp_system": "SAP_S4HANA_FICO",
+        "posting_type": "DEBIT",
+        "gl_account": "641020-CLOUD-INFRA-EXPENSE",
+        "cost_center": "CC-1042",
+        "business_unit": "Retail Banking",
+        "steward_email": "vp.retail@enterprise.io",
+        "amount_cents": 79178900,
+        "amount_usd": 791789.0
+      },
+      {
+        "voucher_line": 2,
+        "erp_system": "SAP_S4HANA_FICO",
+        "posting_type": "DEBIT",
+        "gl_account": "641020-CLOUD-INFRA-EXPENSE",
+        "cost_center": "CC-2088",
+        "business_unit": "Capital Markets",
+        "steward_email": "vp.markets@enterprise.io",
+        "amount_cents": 53141075,
+        "amount_usd": 531410.75
+      },
+      {
+        "voucher_line": 3,
+        "erp_system": "SAP_S4HANA_FICO",
+        "posting_type": "DEBIT",
+        "gl_account": "641020-CLOUD-INFRA-EXPENSE",
+        "cost_center": "CC-3015",
+        "business_unit": "Wealth Management",
+        "steward_email": "vp.wealth@enterprise.io",
+        "amount_cents": 33230025,
+        "amount_usd": 332300.25
+      },
+      {
+        "voucher_line": 4,
+        "erp_system": "SAP_S4HANA_FICO",
+        "posting_type": "DEBIT",
+        "gl_account": "641020-CLOUD-INFRA-EXPENSE",
+        "cost_center": "CC-9999",
+        "business_unit": "Executive Suspense Overhead",
+        "steward_email": "cio.office@enterprise.io",
+        "amount_cents": 1245000,
+        "amount_usd": 12450.0
+      },
+      {
+        "voucher_line": 5,
+        "erp_system": "SAP_S4HANA_FICO",
+        "posting_type": "CREDIT",
+        "gl_account": "219050-CENTRAL-CLOUD-CLEARING",
+        "cost_center": "CC-0000-TREASURY",
+        "business_unit": "Corporate Cloud Treasury",
+        "steward_email": "cloud.treasury@enterprise.io",
+        "amount_cents": 166795000,
+        "amount_usd": 1667950.0
+      }
+    ],
+    "reconciliation_proof": {
+      "raw_cloud_effective_cents": 166795000,
+      "total_debits_cents": 166795000,
+      "total_credits_cents": 166795000,
+      "total_debits_usd": 1667950.0,
+      "variance_cents": 0,
+      "unallocated_spend_pct": 0.0
+    }
+  }
+}

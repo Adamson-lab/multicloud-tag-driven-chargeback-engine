@@ -1,0 +1,17 @@
+%% Title: 1:1 Preventive Tag Enforcement Across AWS SCP, Azure Policy & GCP Org Policy
+%% Scope: Stops untagged cloud resources from ever being provisioned at the cloud control-plane API layer before a single dollar is spent.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+flowchart TB
+    classDef spec fill:#312e81,stroke:#818cf8,stroke-width:2px,color:#eef2ff
+    classDef ci fill:#0f172a,stroke:#38bdf8,stroke-width:2px,color:#f8fafc
+    classDef nat fill:#064e3b,stroke:#10b981,stroke-width:2px,color:#ecfdf5
+
+    SCHEMA["Canonical Enterprise Tag Schema<br/>Required: CostCenter, AppID, OwnerEmail,<br/>Environment, DataClass, TBM_Tower"]:::spec
+    OPA_CI["Pre-Merge CI/CD Gate<br/>OPA Conftest Validates Terraform Plan Tags<br/>Against Live Workday CostCenter API"]:::ci
+
+    SCP["AWS Service Control Policy<br/>Deny RunInstances / CreateDBInstance<br/>Without Valid CostCenter Tag"]:::nat
+    AZP["Azure Policy Deny Initiative<br/>Require CostCenter and AppID Tags<br/>On Resource Groups and Deployments"]:::nat
+    GCP["GCP Organization Policy + Tag Bindings<br/>Enforce Mandatory Resource Manager Tags<br/>Before Compute/Storage Creation"]:::nat
+
+    SCHEMA --> OPA_CI
+    SCHEMA -->|"1:1 Guardrail Mapping"| SCP & AZP & GCP
